@@ -99,6 +99,13 @@ I am a **Professor of Plant Ecology** at the **Postgraduate School, Universitas 
 
 ---
 
+## Technical Stack
+
+| Category | Python Ecosystem | R Ecosystem | Software / Spatial Tools |
+| :
+
+---
+
 ## 📑 Selected Publications
 
 > Live citation counts: [Google Scholar](https://scholar.google.com/citations?user=Pv9g4q8AAAAJ&hl=id) · [Scopus](https://www.scopus.com/authid/detail.uri?authorId=57208241487) · [SINTA](https://sinta.kemdiktisaintek.go.id/authors/profile/6008497)
