@@ -303,6 +303,65 @@ footer{margin-top:110px;border-top:1px solid var(--stroke);padding:34px 0;backgr
 :root[data-theme="light"] .tag-int{background:rgba(168,118,15,.14)}
 :root[data-theme="light"] .edu-logo{box-shadow:0 0 0 3px var(--gold),0 8px 18px rgba(30,60,40,.15)}
 .edu-logo{width:92px;height:92px;padding:6px}
+/* ROADMAP */
+.rm-foundation{padding:22px 24px;margin-bottom:16px;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;align-items:start}
+.rm-foundation h4{display:flex;align-items:center;gap:8px;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap;padding-top:6px}
+.rm-foundation h4 .ms{font-size:18px}
+.rm-chips{display:flex;flex-wrap:wrap;gap:8px}
+.rm-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:600;background:var(--glass-hi);border:1px solid var(--stroke)}
+.rm-chip .ms{font-size:16px;color:var(--green)}
+.rm-chip.f .ms{color:var(--gold)}
+.rm-scroll{overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.rm-grid{display:grid;grid-template-columns:150px repeat(7,minmax(118px,1fr));gap:8px;min-width:1060px}
+.rm-head{padding:14px 10px;border-radius:16px;text-align:center;position:relative}
+.rm-head .yr{font-family:Fraunces,serif;font-size:1.5rem;font-weight:700;line-height:1}
+.rm-head .ph{font-size:.72rem;color:var(--muted);margin-top:6px;line-height:1.35}
+.rm-head .st{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.st-done{background:rgba(79,191,135,.15);color:var(--green)}
+.st-now{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1b1404}
+.st-plan{background:var(--glass-hi);color:var(--muted)}
+.rm-head.now{border-color:var(--stroke-hi);box-shadow:0 0 0 1px var(--stroke-hi) inset,var(--shadow)}
+.rm-head.plan{border-style:dashed}
+.rm-corner{display:flex;align-items:flex-end;padding:10px 6px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.rm-track{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px;border-radius:16px}
+.rm-track .ms{font-size:22px;color:var(--gold)}
+.rm-track b{font-size:.84rem;line-height:1.3}
+.rm-cell{padding:10px 11px;border-radius:14px;font-size:.76rem;line-height:1.45;color:var(--text);background:var(--glass);border:1px solid var(--stroke);position:relative}
+.rm-cell ul{list-style:none;display:grid;gap:5px}
+.rm-cell li{position:relative;padding-left:11px}
+.rm-cell li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--green)}
+.rm-cell.plan{border-style:dashed;background:transparent}
+.rm-cell.now{border-color:var(--stroke-hi)}
+.rm-row-out .rm-cell{background:linear-gradient(135deg,rgba(240,196,99,.12),rgba(79,191,135,.08))}
+.rm-row-out .rm-cell li::before{background:var(--gold)}
+.rm-flow{grid-column:2/-1;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--green) 0%,var(--green) 52%,var(--gold) 60%,rgba(240,196,99,.25) 100%);position:relative;margin:2px 0 4px}
+.rm-flow::after{content:"";position:absolute;right:-2px;top:50%;transform:translateY(-50%);border:7px solid transparent;border-left:10px solid rgba(240,196,99,.6);border-right:0}
+.rm-outcomes{margin-top:16px;padding:24px;display:grid;grid-template-columns:auto 1fr;gap:12px 22px;align-items:start}
+.rm-outcomes h4{display:flex;align-items:center;gap:8px;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap;padding-top:8px}
+.rm-out-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.rm-out{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--glass-hi);border:1px solid var(--stroke);font-size:.84rem;font-weight:600}
+.rm-out .ms{color:var(--gold);font-size:20px}
+.rm-legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-top:14px;font-size:.8rem;color:var(--muted)}
+.rm-legend .keys{display:flex;flex-wrap:wrap;gap:14px}
+.rm-legend .keys span{display:inline-flex;align-items:center;gap:6px}
+.rm-legend i{width:18px;height:12px;border-radius:4px;border:1px solid var(--stroke);background:var(--glass)}
+.rm-legend i.p{border-style:dashed;background:transparent}
+.rm-legend i.n{border-color:var(--gold)}
+.rm-mobile{display:none}
+@media (max-width:760px){
+  .rm-scroll{display:none}.rm-mobile{display:grid;gap:14px}
+  .rm-foundation,.rm-outcomes{grid-template-columns:1fr}
+  .rm-year{padding:18px;border-radius:18px}
+  .rm-year.plan{border-style:dashed}
+  .rm-year header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .rm-year header .yr{font-family:Fraunces,serif;font-size:1.6rem;font-weight:700}
+  .rm-year header .ph{font-size:.82rem;color:var(--muted)}
+  .rm-year .row{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--stroke)}
+  .rm-year .row .ms{color:var(--gold);font-size:20px}
+  .rm-year .row small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+  .rm-year .row ul{list-style:none;display:grid;gap:4px;font-size:.86rem}
+}
+
 /* PARALLAX */
 :root{--mt-far:#16402c;--mt-mid:#113222;--mt-near:#0c2619;--decor:rgba(240,196,99,.55);--decor-2:rgba(79,191,135,.5)}
 :root[data-theme="light"]{--mt-far:#cfe3d4;--mt-mid:#a9cdb5;--mt-near:#7fb393;--decor:rgba(168,118,15,.5);--decor-2:rgba(29,131,82,.45)}
@@ -381,6 +440,7 @@ section>.container,.hero>.container{position:relative;z-index:2}
         <li><a href="#expertise">Expertise</a></li>
         <li><a href="#publications">Publications</a></li>
         <li><a href="#research">Research</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
         <li><a href="#books">Books</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -401,6 +461,7 @@ section>.container,.hero>.container{position:relative;z-index:2}
   <a href="#expertise" data-label="Expertise"><span class="ms">hub</span></a>
   <a href="#publications" data-label="Publications"><span class="ms">library_books</span></a>
   <a href="#research" data-label="Research & Talks"><span class="ms">biotech</span></a>
+  <a href="#roadmap" data-label="Roadmap 2020–2029"><span class="ms">route</span></a>
   <a href="#books" data-label="Books & HKI"><span class="ms">auto_stories</span></a>
   <a href="#education" data-label="Education"><span class="ms">school</span></a>
   <a href="#awards" data-label="Awards"><span class="ms">emoji_events</span></a>
@@ -552,6 +613,33 @@ section>.container,.hero>.container{position:relative;z-index:2}
           <div class="tl-item"><div class="tl-when">GUEST LECTURE · UNSOED</div><h4>Industrial Dynamics and Environmental Challenges</h4><p>Master of Environmental Science Program.</p></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="container">
+    <div class="head reveal">
+      <span class="kicker"><span class="ms">route</span>Research Roadmap</span>
+      <h2 class="title">Peta jalan penelitian <em>2020–2029</em></h2>
+      <p class="lead">Dari sosiologi tumbuhan dan ekologi dasar, menuju eksplorasi dan hilirisasi tanaman obat berbasis <em>smart farming</em>, hingga pusat unggulan ekologi terapan yang memberdayakan masyarakat.</p>
+    </div>
+    <div class="rm-foundation glass reveal">
+      <h4><span class="ms">foundation</span>Ilmu dasar</h4>
+      <div class="rm-chips" id="rmBase"></div>
+      <h4><span class="ms">thermostat</span>Faktor lingkungan</h4>
+      <div class="rm-chips" id="rmFactors"></div>
+    </div>
+    <div class="rm-scroll reveal"><div class="rm-grid" id="rmGrid"></div></div>
+    <div class="rm-mobile" id="rmMobile"></div>
+    <div class="rm-outcomes glass reveal">
+      <h4><span class="ms">flag</span>Luaran utama</h4>
+      <div class="rm-out-grid" id="rmOut"></div>
+    </div>
+    <div class="rm-legend">
+      <div class="keys"><span><i></i>Selesai</span><span><i class="n"></i>Berjalan (2026)</span><span><i class="p"></i>Rencana (2027–2029)</span></div>
+      <a class="btn btn-glass" href="assets/roadmap-penelitian-2020-2029.png" target="_blank" rel="noopener" download><span class="ms">image</span>Unduh roadmap (PNG)</a>
     </div>
   </div>
 </section>
@@ -754,6 +842,83 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 document.getElementById("yr").textContent=new Date().getFullYear();
 
+
+/* ROADMAP DATA */
+const RM={
+  base:[["calculate","Matematika & Statistika"],["partly_cloudy_day","Klimatologi"],["science","Kimia"],["bolt","Fisika"],["landscape","Ilmu Tanah"],["public","Geografi Tumbuhan"],["history_edu","Sejarah Alam"]],
+  factors:["Kelembapan udara","Curah hujan","Daya serap air","Suhu","Intensitas cahaya","Struktur & kepadatan tanah","Topografi & arah lereng"],
+  years:[
+    ["2020","Fondasi sosiologi tumbuhan","done"],
+    ["2022","Potensi tanaman obat dataran rendah","done"],
+    ["2024","Eksplorasi & ekologi tanaman obat","done"],
+    ["2026","Pengolahan herbal & ekologi sistem","now"],
+    ["2027","Budidaya cerdas (smart farming)","plan"],
+    ["2028","Hilirisasi & ekonomi sirkular","plan"],
+    ["2029","Integrasi & pusat unggulan","plan"]
+  ],
+  tracks:[
+    ["forest","Ekologi & Vegetasi",[
+      ["Klasifikasi komunitas & peta vegetasi","Analisis faktor abiotik"],
+      ["Autekologi & sinekologi","Populasi Dipterocarpaceae","Interaksi burung–Ficus"],
+      ["Ekologi fisiologi: toleransi, fenologi, adaptasi","Ekologi populasi & evolusioner"],
+      ["Ekologi sistem & dinamika komunitas","Paleoekologi"],
+      ["Pemodelan distribusi spesies (SDM)","Kesesuaian habitat"],
+      ["Restorasi lahan terdegradasi dengan Ficus & spesies lokal"],
+      ["Proyeksi vegetasi terhadap perubahan iklim","Strategi konservasi lanskap"]]],
+    ["spa","Tanaman Obat",[
+      ["Inventarisasi tumbuhan berguna (Karangsari, TNGC)"],
+      ["Potensi tanaman obat hutan dataran rendah","Siklus bunga & buah C. sintoc"],
+      ["Profil minyak atsiri C. sintoc","Prediksi kadar minyak (ANFIS)"],
+      ["Pengolahan tumbuhan obat untuk pengobatan herbal"],
+      ["Standardisasi simplisia & metabolit sekunder"],
+      ["Formulasi produk herbal terstandar","Uji mutu & bioaktivitas"],
+      ["Bank plasma nutfah: konservasi in-situ & ex-situ"]]],
+    ["neurology","Teknologi & Pemodelan",[
+      ["Statistika ekologi"],
+      ["Model neuro-fuzzy (ANFIS) agrowisata"],
+      ["Irigasi IoT berbasis JST","Pemetaan kesesuaian lahan Ficus"],
+      ["Sistem rekomendasi smart farming berbasis machine learning"],
+      ["Integrasi sensor IoT & citra satelit","Aplikasi lapangan"],
+      ["Sistem pendukung keputusan budidaya & pasar"],
+      ["Platform digital terpadu hutan–kebun–desa"]]],
+    ["diversity_3","Masyarakat & Ekonomi",[
+      ["Pemberdayaan kelompok tani hutan: benih & media tanam"],
+      ["Edukasi TOGA","Pupuk organik limbah kulit aren"],
+      ["Diversifikasi & kemasan produk tanaman obat"],
+      ["Kemitraan budidaya bahan baku (Desa Kagok)"],
+      ["Desa binaan tanaman obat & eco-enzyme"],
+      ["Ekonomi sirkular: eco-enzyme & pupuk dari sampah organik","Penguatan UMKM"],
+      ["Model desa mandiri herbal","Rekomendasi kebijakan daerah"]]],
+    ["workspace_premium","Luaran",[
+      ["Peta vegetasi","Artikel nasional"],
+      ["Artikel Biodiversitas & Open Agriculture","Buku Fenologi"],
+      ["Artikel Scopus (Braz. J. Biol., IEEE)","Monograf & HKI"],
+      ["Buku Smart Farming","Artikel internasional","Produk turunan"],
+      ["Prototipe aplikasi","Paten sederhana","Artikel bereputasi"],
+      ["Produk herbal bersertifikat (PIRT/BPOM/halal)","HKI merek"],
+      ["Pusat Unggulan Tanaman Obat & Ekologi Terapan","Buku referensi","Naskah kebijakan"]]]
+  ],
+  outcomes:[["handshake","Kemitraan"],["inventory_2","Pengembangan produk & produk turunan"],["school","Edukasi tanaman obat"],["travel_explore","Eksplorasi tanaman obat"],["article","Artikel ilmiah nasional & internasional"],["trending_up","Pemberdayaan masyarakat: daya saing produk & pendapatan"],["verified","HKI, paten & rekomendasi kebijakan"]]
+};
+(function(){
+  const e=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/(C\. sintoc|Ficus)/g,"<em>$1</em>");
+  const stLbl={done:["check_circle","Selesai"],now:["progress_activity","Berjalan"],plan:["schedule","Rencana"]};
+  document.getElementById("rmBase").innerHTML=RM.base.map(([i,t])=>`<span class="rm-chip f"><span class="ms">${i}</span>${t}</span>`).join("");
+  document.getElementById("rmFactors").innerHTML=RM.factors.map(t=>`<span class="rm-chip"><span class="ms">eco</span>${t}</span>`).join("");
+  let g=`<div class="rm-corner">Jalur / Tahun</div>`;
+  g+=RM.years.map(([y,ph,st])=>`<div class="rm-head glass ${st}"><div class="yr">${y}</div><div class="ph">${ph}</div><span class="st st-${st}"><span class="ms" style="font-size:12px">${stLbl[st][0]}</span>${stLbl[st][1]}</span></div>`).join("");
+  g+=`<div></div><div class="rm-flow" aria-hidden="true"></div>`;
+  RM.tracks.forEach(([ic,name,cells],ti)=>{
+    const out=ti===RM.tracks.length-1;
+    g+=`<div class="rm-track glass${out?" rm-row-out":""}"><span class="ms">${ic}</span><b>${name}</b></div>`;
+    g+=cells.map((c,yi)=>`<div class="rm-cell ${RM.years[yi][2]}${out?" rm-row-out-cell":""}"><ul>${c.map(x=>`<li>${e(x)}</li>`).join("")}</ul></div>`).join("");
+  });
+  const grid=document.getElementById("rmGrid"); grid.innerHTML=g;
+  grid.querySelectorAll(".rm-row-out-cell").forEach(c=>c.style.background="linear-gradient(135deg,rgba(240,196,99,.13),rgba(79,191,135,.08))");
+  document.getElementById("rmMobile").innerHTML=RM.years.map(([y,ph,st],yi)=>`<article class="rm-year glass ${st}"><header><div><div class="yr">${y}</div><div class="ph">${ph}</div></div><span class="st st-${st}" style="display:inline-flex;align-items:center;gap:4px;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px">${stLbl[st][1]}</span></header>${RM.tracks.map(([ic,name,cells])=>`<div class="row"><span class="ms">${ic}</span><div><small>${name}</small><ul>${cells[yi].map(x=>`<li>${e(x)}</li>`).join("")}</ul></div></div>`).join("")}</article>`).join("");
+  document.getElementById("rmOut").innerHTML=RM.outcomes.map(([i,t])=>`<div class="rm-out"><span class="ms">${i}</span>${t}</div>`).join("");
+})();
+
 /* Parallax: expertise-themed decorations */
 const DECOR=[
   ["home","leaf",6,24,38,-0.22,40,"g"],["home","drop",46,14,22,-0.3,0,""],["home","molecule",58,72,46,-0.15,-20,""],
@@ -765,6 +930,7 @@ const DECOR=[
   ["education","pine",-2,30,70,-0.2,0,"g"],["education","molecule",94,8,50,-0.26,-10,""],
   ["awards","leaf",93,20,44,-0.22,80,""],["awards","drop",4,70,30,-0.3,0,"g"],
   ["journey","pine",-1,60,84,-0.16,0,"g"],["journey","leaf",96,6,40,-0.28,150,"g"],
+  ["roadmap","seedling",-2,30,50,-0.2,0,"g"],["roadmap","network",95,6,90,-0.16,0,""],["roadmap","molecule",96,80,48,-0.24,20,"g"],
   ["contact","seedling",2,16,48,-0.2,0,"g"],["contact","recycle",95,60,44,-0.24,-20,""]
 ];
 DECOR.forEach(([sec,icon,x,y,size,speed,rot,cls])=>{
