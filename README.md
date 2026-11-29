@@ -84,6 +84,40 @@ I am a **Professor of Plant Ecology** at the **Postgraduate School, Universitas 
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+
+**🌾 Agricultural Environment**
+- Sustainable & organic rice farming
+- Agro-ecosystem & soil fertility
+- IoT-based smart irrigation
+- Land suitability for crops & medicinal plants
+- Organic fertilizer for farmland
+
+</td>
+<td width="50%" valign="top">
+
+**🌲 Forest Environment**
+- Forest fire impact & carbon stocks
+- Degraded land rehabilitation
+- Forest soils & slope ecology
+- Seed exploration & natural wildlings
+- Forest-edge livelihoods
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+**♻️ Organic Waste Management — step by step**
+1. Sort organic waste at the source
+2. Ferment fruit & vegetable peels into eco-enzymes
+3. Compost into solid & liquid organic fertilizer
+4. Return to farms, gardens & medicinal plant beds
+5. Train communities for a circular village economy
+
+</td>
+</tr>
 </table>
 
 ### 🛠️ Methods & Tools

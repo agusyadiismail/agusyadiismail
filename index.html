@@ -128,6 +128,13 @@ section{padding:110px 0 0}
 
 /* EXPERTISE */
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#expertise .cards{display:flex;flex-wrap:wrap;justify-content:center}
+#expertise .card{flex:0 1 calc(25% - 12px);min-width:0}
+.card .steps{counter-reset:st}
+.card .steps li{counter-increment:st}
+.card .steps li::before{content:counter(st);flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:800;color:#1b1404;background:linear-gradient(135deg,var(--gold),var(--gold-2));margin-top:2px}
+@media (max-width:1024px){#expertise .card{flex-basis:calc(50% - 8px)}}
+@media (max-width:600px){#expertise .card{flex-basis:100%}}
 .card{padding:28px}
 .card h3{font-size:1.1rem;margin-bottom:14px}
 .card ul{list-style:none}
@@ -358,7 +365,7 @@ footer{margin-top:110px;border-top:1px solid var(--stroke);padding:34px 0;backgr
     <div class="head center reveal">
       <span class="kicker"><span class="ms">hub</span>Areas of Expertise</span>
       <h2 class="title">Ecology meets <em>technology</em></h2>
-      <p class="lead">Four connected lines of work, from field ecology to community impact.</p>
+      <p class="lead">Connected lines of work across forests, farms and villages, from field ecology to community impact.</p>
     </div>
     <div class="cards">
       <div class="card glass hover reveal"><div class="icon-box"><span class="ms">forest</span></div><h3>Ecology & Conservation</h3>
@@ -369,6 +376,12 @@ footer{margin-top:110px;border-top:1px solid var(--stroke);padding:34px 0;backgr
         <ul><li><span class="ms">check_circle</span>ANFIS neuro-fuzzy models</li><li><span class="ms">check_circle</span>Artificial neural networks</li><li><span class="ms">check_circle</span>IoT smart irrigation</li><li><span class="ms">check_circle</span>SEM-PLS</li><li><span class="ms">check_circle</span>Land-suitability mapping</li></ul></div>
       <div class="card glass hover reveal"><div class="icon-box"><span class="ms">landscape</span></div><h3>Rural Development & Ecotourism</h3>
         <ul><li><span class="ms">check_circle</span>Agro-tourism prediction</li><li><span class="ms">check_circle</span>Local-wisdom tourism</li><li><span class="ms">check_circle</span>Sustainable rice agribusiness</li><li><span class="ms">check_circle</span>Forest-edge community empowerment</li></ul></div>
+          <div class="card glass hover reveal"><div class="icon-box"><span class="ms">agriculture</span></div><h3>Agricultural Environment</h3>
+        <ul><li><span class="ms">check_circle</span>Sustainable & organic rice farming</li><li><span class="ms">check_circle</span>Agro-ecosystem & soil fertility</li><li><span class="ms">check_circle</span>IoT-based smart irrigation</li><li><span class="ms">check_circle</span>Land suitability for crops & medicinal plants</li><li><span class="ms">check_circle</span>Organic fertilizer for farmland</li></ul></div>
+      <div class="card glass hover reveal"><div class="icon-box"><span class="ms">park</span></div><h3>Forest Environment</h3>
+        <ul><li><span class="ms">check_circle</span>Forest fire impact & carbon stocks</li><li><span class="ms">check_circle</span>Degraded land rehabilitation</li><li><span class="ms">check_circle</span>Forest soils & slope ecology</li><li><span class="ms">check_circle</span>Seed exploration & natural wildlings</li><li><span class="ms">check_circle</span>Forest-edge livelihoods</li></ul></div>
+      <div class="card glass hover reveal"><div class="icon-box"><span class="ms">recycling</span></div><h3>Organic Waste Management</h3>
+        <ul class="steps"><li>Sort organic waste at the source</li><li>Ferment fruit & vegetable peels into eco-enzymes</li><li>Compost into solid & liquid organic fertilizer</li><li>Return to farms, gardens & medicinal plant beds</li><li>Train communities for a circular village economy</li></ul></div>
     </div>
     <div class="chips reveal">
       <span class="chip glass"><span class="ms">blur_on</span>ANFIS</span>
@@ -380,6 +393,8 @@ footer{margin-top:110px;border-top:1px solid var(--stroke);padding:34px 0;backgr
       <span class="chip glass"><span class="ms">science</span>GC-MS</span>
       <span class="chip glass"><span class="ms">grass</span>Vegetation Analysis</span>
       <span class="chip glass"><span class="ms">local_florist</span>Phenology</span>
+      <span class="chip glass"><span class="ms">compost</span>Composting</span>
+      <span class="chip glass"><span class="ms">water_drop</span>Eco-Enzyme</span>
     </div>
   </div>
 </section>
