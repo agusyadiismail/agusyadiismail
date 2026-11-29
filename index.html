@@ -11,6 +11,7 @@
 <meta property="og:image" content="assets/profile-og.jpg">
 <meta property="og:type" content="profile">
 <link rel="icon" href="assets/profile.png">
+<script>try{var t=localStorage.getItem("ayi-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
@@ -23,9 +24,30 @@
   --text:#eef3ef; --muted:#9fb1a6; --dim:#6f8378;
   --green:#4fbf87; --green-2:#2e8b5e; --gold:#f0c463; --gold-2:#d4a23a;
   --radius:22px; --blur:18px;
+  --glow-1:#123524; --glow-2:#2a2410; --blob-op:.55; --gridline:rgba(255,255,255,.025);
+  --float-bg:rgba(8,22,15,.72); --menu-bg:rgba(10,24,17,.92); --foot-bg:rgba(0,0,0,.2);
+  --orbit:rgba(255,255,255,.14); --shadow:0 20px 50px rgba(0,0,0,.35); --inset:rgba(255,255,255,.06);
+  --name-grad:linear-gradient(180deg,#ffffff 0%,#f6e3b0 45%,#f0c463 70%,#b07d1f 100%);
+  --name-shadow:drop-shadow(0 6px 18px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(240,196,99,.6));
+  --map-filter:invert(.9) hue-rotate(180deg) saturate(.6) brightness(.9);
+}
+:root[data-theme="light"]{
+  --bg:#f5f2ea; --bg-2:#edf3ee;
+  --glass:rgba(255,255,255,.58); --glass-2:rgba(255,255,255,.8); --glass-hi:rgba(15,42,29,.07);
+  --stroke:rgba(15,42,29,.12); --stroke-hi:rgba(160,112,20,.55);
+  --text:#12211a; --muted:#4a5d52; --dim:#7b8c82;
+  --green:#1d8352; --green-2:#17643f; --gold:#a8760f; --gold-2:#8a5f0a;
+  --glow-1:#cfe8d8; --glow-2:#f3e2b8; --blob-op:.5; --gridline:rgba(15,42,29,.05);
+  --float-bg:rgba(255,255,255,.85); --menu-bg:rgba(250,248,242,.96); --foot-bg:rgba(255,255,255,.4);
+  --orbit:rgba(15,42,29,.18); --shadow:0 18px 40px rgba(30,60,40,.12); --inset:rgba(255,255,255,.7);
+  --name-grad:linear-gradient(180deg,#1f4d35 0%,#2e6b4a 40%,#a8760f 75%,#7a520a 100%);
+  --name-shadow:drop-shadow(0 4px 10px rgba(30,60,40,.18));
+  --map-filter:none;
+  color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;color-scheme:dark}
+body,.glass,.nav-inner,.sidebar{transition:background-color .35s,border-color .35s,color .35s}
 html,body{overflow-x:clip}
 .contact>*,.two>*,.journey>*,.hero-grid>*{min-width:0}
 .c-item>div{min-width:0;overflow-wrap:anywhere}
@@ -37,15 +59,15 @@ img{max-width:100%;display:block}
 .ms.fill{font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24}
 
 /* ambient background */
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(1200px 800px at 10% -10%,#123524 0%,transparent 60%),radial-gradient(900px 700px at 100% 10%,#2a2410 0%,transparent 55%),linear-gradient(180deg,var(--bg),var(--bg-2))}
-.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 22s ease-in-out infinite}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(1200px 800px at 10% -10%,var(--glow-1) 0%,transparent 60%),radial-gradient(900px 700px at 100% 10%,var(--glow-2) 0%,transparent 55%),linear-gradient(180deg,var(--bg),var(--bg-2))}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:var(--blob-op);animation:float 22s ease-in-out infinite}
 .b1{width:520px;height:520px;background:#1f7a4d;top:-120px;left:-140px}
 .b2{width:460px;height:460px;background:#b88a2a;top:18%;right:-160px;animation-delay:-6s;opacity:.35}
 .b3{width:560px;height:560px;background:#164a33;bottom:-200px;left:30%;animation-delay:-12s}
-.grid-overlay{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+.grid-overlay{position:absolute;inset:0;background-image:linear-gradient(var(--gridline) 1px,transparent 1px),linear-gradient(90deg,var(--gridline) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.08)}}
 
-.glass{background:var(--glass);border:1px solid var(--stroke);border-radius:var(--radius);backdrop-filter:blur(var(--blur)) saturate(140%);-webkit-backdrop-filter:blur(var(--blur)) saturate(140%);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 20px 50px rgba(0,0,0,.35)}
+.glass{background:var(--glass);border:1px solid var(--stroke);border-radius:var(--radius);backdrop-filter:blur(var(--blur)) saturate(140%);-webkit-backdrop-filter:blur(var(--blur)) saturate(140%);box-shadow:0 1px 0 var(--inset) inset,var(--shadow)}
 .glass.hover{transition:transform .3s,border-color .3s,background .3s}
 .glass.hover:hover{transform:translateY(-4px);border-color:var(--stroke-hi);background:var(--glass-2)}
 
@@ -81,7 +103,7 @@ section{padding:110px 0 0}
 .hero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2.5rem,5.6vw,4.3rem);letter-spacing:-.02em;line-height:1.05}
 .hero h1 .grad{background:linear-gradient(100deg,#fff 10%,var(--gold) 60%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero h1.name-xl{font-family:"Cinzel Decorative",Cinzel,Georgia,serif;font-weight:900;white-space:nowrap;letter-spacing:.01em;line-height:1.15;font-size:clamp(2rem,4.1vw,3.9rem);position:relative;padding-bottom:20px}
-.hero h1.name-xl .grad{background:linear-gradient(180deg,#ffffff 0%,#f6e3b0 45%,var(--gold) 70%,#b07d1f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(240,196,99,.6))}
+.hero h1.name-xl .grad{background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:var(--name-shadow)}
 .hero h1.name-xl::after{content:"";position:absolute;left:0;bottom:0;width:120px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--green))}
 @media (max-width:900px){.hero h1.name-xl::after{left:50%;transform:translateX(-50%)}}
 @media (max-width:600px){.hero h1.name-xl{font-size:clamp(1.3rem,8.6vw,2.4rem)}}
@@ -102,8 +124,8 @@ section{padding:110px 0 0}
 .portrait-wrap::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(240,196,99,.35),transparent 30%,rgba(79,191,135,.35),transparent 60%);filter:blur(30px);animation:spin 18s linear infinite}
 .ring{position:absolute;inset:0;border-radius:50%;padding:6px;background:conic-gradient(from 200deg,var(--gold),#8a6420,var(--green),var(--gold))}
 .ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:6px solid var(--bg)}
-.orbit{position:absolute;inset:-22px;border-radius:50%;border:1px dashed rgba(255,255,255,.14);animation:spin 50s linear infinite}
-.float-card{position:absolute;background:rgba(8,22,15,.72)!important;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.orbit{position:absolute;inset:-22px;border-radius:50%;border:1px dashed var(--orbit);animation:spin 50s linear infinite}
+.float-card{position:absolute;background:var(--float-bg)!important;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;font-size:.8rem;font-weight:600;white-space:nowrap}
 .float-card .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(240,196,99,.16);color:var(--gold)}
 .float-card b{display:block;font-size:1.05rem;color:var(--text)}
 .float-card small{color:var(--muted);font-weight:500}
@@ -244,14 +266,43 @@ section{padding:110px 0 0}
 .c-item a{color:var(--gold);font-weight:600}
 .c-item .links a{margin-right:12px}
 .map{overflow:hidden;padding:8px}
-.map iframe{width:100%;height:100%;min-height:360px;border:0;border-radius:16px;filter:invert(.9) hue-rotate(180deg) saturate(.6) brightness(.9)}
+.map iframe{width:100%;height:100%;min-height:360px;border:0;border-radius:16px;filter:var(--map-filter)}
 
-footer{margin-top:110px;border-top:1px solid var(--stroke);padding:34px 0;background:rgba(0,0,0,.2)}
+footer{margin-top:110px;border-top:1px solid var(--stroke);padding:34px 0;background:var(--foot-bg)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:var(--muted);font-size:.86rem}
 .foot .brand{color:var(--text)}
 .to-top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;z-index:50}
 .to-top.show{opacity:1;pointer-events:auto}
 
+/* THEME TOGGLE */
+.theme-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--stroke);background:var(--glass);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:.25s}
+.theme-btn:hover{border-color:var(--stroke-hi);color:var(--gold)}
+.theme-btn .ms{font-size:20px}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:55;display:none;flex-direction:column;gap:4px;padding:10px 8px;border-radius:26px}
+.sidebar a{position:relative;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--muted);transition:.2s}
+.sidebar a .ms{font-size:22px}
+.sidebar a:hover{color:var(--text);background:var(--glass-hi)}
+.sidebar a.active{color:#1b1404;background:linear-gradient(135deg,var(--gold),var(--gold-2));box-shadow:0 6px 18px rgba(212,162,58,.35)}
+.sidebar a.active .ms{font-variation-settings:"FILL" 1,"wght" 500,"GRAD" 0,"opsz" 24}
+.sidebar a::after{content:attr(data-label);position:absolute;left:calc(100% + 14px);top:50%;transform:translate(-6px,-50%);padding:6px 12px;border-radius:10px;background:var(--menu-bg);border:1px solid var(--stroke);color:var(--text);font-size:.8rem;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow)}
+.sidebar a:hover::after,.sidebar a:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+.sidebar .sep{height:1px;margin:6px 8px;background:var(--stroke)}
+.side-progress{position:absolute;left:3px;top:14px;bottom:14px;width:2px;border-radius:2px;background:var(--stroke);overflow:hidden}
+.side-progress i{display:block;width:100%;height:0;background:linear-gradient(180deg,var(--gold),var(--green))}
+@media (min-width:1320px){.sidebar{display:flex}.nav-links{display:none}}
+
+/* EDUCATION LOGOS */
+.edu-logo{width:84px;height:84px;border-radius:50%;background:#fff;padding:8px;border:3px solid transparent;background-clip:padding-box;box-shadow:0 0 0 3px var(--gold),0 10px 24px rgba(0,0,0,.25);margin-bottom:18px}
+.edu-logo img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.edu-card .deg{font-size:1.4rem}
+
+:root[data-theme="light"] .tag-cs{background:rgba(110,80,200,.12);color:#5b3fb0}
+:root[data-theme="light"] .fund.dikti{background:rgba(40,90,190,.12);color:#2552a8}
+:root[data-theme="light"] .tag-int{background:rgba(168,118,15,.14)}
+:root[data-theme="light"] .edu-logo{box-shadow:0 0 0 3px var(--gold),0 8px 18px rgba(30,60,40,.15)}
+.edu-logo{width:92px;height:92px;padding:6px}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}}
@@ -268,7 +319,7 @@ footer{margin-top:110px;border-top:1px solid var(--stroke);padding:34px 0;backgr
   .hero p.desc{margin-inline:auto}.hero .sub,.motto,.btns{justify-content:center}
   .portrait-wrap{order:-1;width:min(300px,72vw)}
   .edu{grid-template-columns:1fr}
-  .nav-links{position:absolute;top:64px;left:0;right:0;flex-direction:column;padding:10px;border-radius:20px;background:rgba(10,24,17,.92);border:1px solid var(--stroke);backdrop-filter:blur(18px);display:none}
+  .nav-links{position:absolute;top:64px;left:0;right:0;flex-direction:column;padding:10px;border-radius:20px;background:var(--menu-bg);border:1px solid var(--stroke);backdrop-filter:blur(18px);display:none}
   .nav-links.open{display:flex}
   .nav-links a{padding:12px 16px}
   .menu-btn{display:grid}
@@ -305,12 +356,29 @@ footer{margin-top:110px;border-top:1px solid var(--stroke);padding:34px 0;backgr
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div style="display:flex;gap:8px;align-items:center">
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle light or dark theme" title="Toggle theme"><span class="ms">light_mode</span></button>
         <a class="nav-cta" href="cv/CV_Agus_Yadi_Ismail.pdf" target="_blank" rel="noopener"><span class="ms">download</span><span class="txt">CV</span></a>
         <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span class="ms">menu</span></button>
       </div>
     </div>
   </div>
 </nav>
+
+<aside class="sidebar glass" aria-label="Section navigation">
+  <div class="side-progress"><i id="sideProg"></i></div>
+  <a href="#home" data-label="Home"><span class="ms">home</span></a>
+  <a href="#about" data-label="About"><span class="ms">person</span></a>
+  <a href="#expertise" data-label="Expertise"><span class="ms">hub</span></a>
+  <a href="#publications" data-label="Publications"><span class="ms">library_books</span></a>
+  <a href="#research" data-label="Research & Talks"><span class="ms">biotech</span></a>
+  <a href="#books" data-label="Books & HKI"><span class="ms">auto_stories</span></a>
+  <a href="#education" data-label="Education"><span class="ms">school</span></a>
+  <a href="#awards" data-label="Awards"><span class="ms">emoji_events</span></a>
+  <a href="#journey" data-label="Kayi Suga Journey's"><span class="ms">hiking</span></a>
+  <a href="#contact" data-label="Contact"><span class="ms">mail</span></a>
+  <div class="sep"></div>
+  <a href="cv/CV_Agus_Yadi_Ismail.pdf" target="_blank" rel="noopener" data-label="Download CV"><span class="ms">download</span></a>
+</aside>
 
 <!-- HERO -->
 <header class="hero" id="home">
@@ -490,9 +558,9 @@ footer{margin-top:110px;border-top:1px solid var(--stroke);padding:34px 0;backgr
       <h2 class="title">Academic <em>background</em></h2>
     </div>
     <div class="edu">
-      <div class="edu-card glass hover reveal"><span class="yr">2019</span><div class="deg"><span class="ms">workspace_premium</span>Dr.</div><h4>Biology</h4><div class="inst">Universitas Jenderal Soedirman, Purwokerto</div><p>Ecological Preference of <em>Cinnamomum sintok</em> in Mount Ciremai National Park and Its Relationship with Essential Oil Content</p></div>
-      <div class="edu-card glass hover reveal"><span class="yr">2005</span><div class="deg"><span class="ms">military_tech</span>M.Si</div><h4>Forestry Science</h4><div class="inst">IPB University, Bogor</div><p>Impact of Forest Fire on the Carbon Content Potential of <em>Acacia mangium</em> in an Industrial Forest Plantation</p></div>
-      <div class="edu-card glass hover reveal"><span class="yr">2000</span><div class="deg"><span class="ms">school</span>S.Hut</div><h4>Forest Management</h4><div class="inst">Universitas Winaya Mukti, Sumedang</div><p>Effect of Planting Media on the Growth of <em>Gmelina arborea</em></p></div>
+      <div class="edu-card glass hover reveal"><span class="yr">2019</span><div class="edu-logo"><img src="assets/edu-unsoed.png" alt="Universitas Jenderal Soedirman logo" loading="lazy"></div><div class="deg"><span class="ms">workspace_premium</span>Dr.</div><h4>Biology</h4><div class="inst">Universitas Jenderal Soedirman, Purwokerto</div><p>Ecological Preference of <em>Cinnamomum sintok</em> in Mount Ciremai National Park and Its Relationship with Essential Oil Content</p></div>
+      <div class="edu-card glass hover reveal"><span class="yr">2005</span><div class="edu-logo"><img src="assets/edu-ipb.png" alt="IPB University logo" loading="lazy"></div><div class="deg"><span class="ms">military_tech</span>M.Si</div><h4>Forestry Science</h4><div class="inst">IPB University, Bogor</div><p>Impact of Forest Fire on the Carbon Content Potential of <em>Acacia mangium</em> in an Industrial Forest Plantation</p></div>
+      <div class="edu-card glass hover reveal"><span class="yr">2000</span><div class="edu-logo"><img src="assets/edu-unwim.png" alt="Universitas Winaya Mukti logo" loading="lazy"></div><div class="deg"><span class="ms">school</span>S.Hut</div><h4>Forest Management</h4><div class="inst">Universitas Winaya Mukti, Sumedang</div><p>Effect of Planting Media on the Growth of <em>Gmelina arborea</em></p></div>
     </div>
     <div class="teach">
       <div class="card glass reveal"><div class="icon-box"><span class="ms">cast_for_education</span></div><h3>Graduate Courses (S2)</h3>
@@ -637,9 +705,15 @@ document.getElementById("menuBtn").onclick=()=>links.classList.toggle("open");
 links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>links.classList.remove("open")));
 const toTop=document.getElementById("toTop");
 addEventListener("scroll",()=>toTop.classList.toggle("show",scrollY>600),{passive:true});
-const navA=[...links.querySelectorAll("a")];
+const navA=[...links.querySelectorAll("a"),...document.querySelectorAll(".sidebar a[href^='#']")];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){navA.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-45% 0px -50% 0px"});
-document.querySelectorAll("section[id]").forEach(s=>spy.observe(s));
+document.querySelectorAll("section[id],header[id]").forEach(s=>spy.observe(s));
+const prog=document.getElementById("sideProg");
+addEventListener("scroll",()=>{const h=document.documentElement;prog.style.height=Math.min(100,scrollY/(h.scrollHeight-innerHeight)*100)+"%"},{passive:true});
+const themeBtn=document.getElementById("themeBtn");
+const setIcon=()=>{const light=document.documentElement.getAttribute("data-theme")==="light";themeBtn.querySelector(".ms").textContent=light?"dark_mode":"light_mode";document.querySelector('meta[name="theme-color"]').content=light?"#f5f2ea":"#07130d"};
+setIcon();
+themeBtn.onclick=()=>{const next=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("ayi-theme",next)}catch(e){}setIcon()};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 document.getElementById("yr").textContent=new Date().getFullYear();
