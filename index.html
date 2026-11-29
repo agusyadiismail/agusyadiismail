@@ -135,7 +135,7 @@ section{padding:110px 0 0}
 
 /* PROFILES STRIP */
 .profiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:64px}
-.profile{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px}
+.profile{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;text-align:left}
 .profile .logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:.82rem;color:#fff;flex:none}
 .profile small{display:block;color:var(--muted);font-size:.74rem}
 .profile strong{font-size:.9rem;white-space:nowrap}
@@ -303,6 +303,25 @@ footer{margin-top:110px;border-top:1px solid var(--stroke);padding:34px 0;backgr
 :root[data-theme="light"] .tag-int{background:rgba(168,118,15,.14)}
 :root[data-theme="light"] .edu-logo{box-shadow:0 0 0 3px var(--gold),0 8px 18px rgba(30,60,40,.15)}
 .edu-logo{width:92px;height:92px;padding:6px}
+/* PARALLAX */
+:root{--mt-far:#16402c;--mt-mid:#113222;--mt-near:#0c2619;--decor:rgba(240,196,99,.55);--decor-2:rgba(79,191,135,.5)}
+:root[data-theme="light"]{--mt-far:#cfe3d4;--mt-mid:#a9cdb5;--mt-near:#7fb393;--decor:rgba(168,118,15,.5);--decor-2:rgba(29,131,82,.45)}
+section,.hero{position:relative}
+section>.container,.hero>.container{position:relative;z-index:2}
+.decor{position:absolute;z-index:1;pointer-events:none;will-change:transform;color:var(--decor)}
+.decor.g{color:var(--decor-2)}
+.decor svg{width:100%;height:100%;display:block;overflow:visible}
+.landscape{position:absolute;left:0;right:0;bottom:0;height:min(42vh,360px);z-index:1;pointer-events:none;overflow:hidden}
+.landscape .layer{position:absolute;left:-5%;width:110%;bottom:0;will-change:transform}
+.landscape .layer svg{width:100%;height:auto;display:block}
+.landscape .far{color:var(--mt-far);opacity:.9}
+.landscape .mid{color:var(--mt-mid)}
+.landscape .near{color:var(--mt-near)}
+.landscape{-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+.sun-disc{position:absolute;right:8%;bottom:34%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,var(--gold),transparent 70%);opacity:.35;filter:blur(2px);will-change:transform}
+@media (prefers-reduced-motion:reduce){.decor,.landscape .layer,.sun-disc{transform:none!important}}
+@media (max-width:600px){.decor{opacity:.6}.landscape{height:200px}}
+
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}}
@@ -340,6 +359,17 @@ footer{margin-top:110px;border-top:1px solid var(--stroke);padding:34px 0;backgr
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-leaf" viewBox="0 0 64 64"><path fill="currentColor" d="M54 6C30 6 10 18 10 40c0 6 2 11 5 15l-6 6 3 3 6-6c4 3 9 5 15 5 22 0 26-30 21-57zM20 48C26 34 36 24 48 16 38 26 30 36 24 50z"/></symbol>
+    <symbol id="i-molecule" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M32 8l18 10.5v21L32 50 14 39.5v-21z"/><path d="M32 15l12 7v14l-12 7-12-7V22z" opacity=".55"/><path d="M50 18.5l10-6M14 39.5l-10 6M32 50v10"/></g><g fill="currentColor"><circle cx="60" cy="12.5" r="3.5"/><circle cx="4" cy="45.5" r="3.5"/><circle cx="32" cy="60" r="3.5"/></g></symbol>
+    <symbol id="i-network" viewBox="0 0 80 64"><g stroke="currentColor" stroke-width="1.6" opacity=".7"><path d="M8 12L40 8M8 12L40 32M8 32L40 8M8 32L40 32M8 32L40 56M8 52L40 32M8 52L40 56M40 8L72 22M40 32L72 22M40 32L72 44M40 56L72 44"/></g><g fill="currentColor"><circle cx="8" cy="12" r="4.5"/><circle cx="8" cy="32" r="4.5"/><circle cx="8" cy="52" r="4.5"/><circle cx="40" cy="8" r="4.5"/><circle cx="40" cy="32" r="4.5"/><circle cx="40" cy="56" r="4.5"/><circle cx="72" cy="22" r="4.5"/><circle cx="72" cy="44" r="4.5"/></g></symbol>
+    <symbol id="i-seedling" viewBox="0 0 64 64"><path fill="currentColor" d="M31 60V34C31 22 22 14 8 14c0 13 9 21 21 21v2h4v-6c0-12 9-20 23-20 0 13-9 21-21 21v28z"/><path fill="currentColor" opacity=".5" d="M14 60h36v3H14z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 64 64"><path fill="currentColor" d="M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z"/><path fill="#fff" opacity=".35" d="M22 42a10 10 0 0 0 8 10c-6-4-6-10-4-16z"/></symbol>
+    <symbol id="i-pine" viewBox="0 0 64 64"><path fill="currentColor" d="M32 2l12 16h-6l10 13h-6l11 14H35v12h-6V45H11l11-14h-6l10-13h-6z"/></symbol>
+    <symbol id="i-recycle" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M26 10l-12 20M38 10l12 20M14 46h36"/><path d="M20 30l-6 0 3-6M44 30h6l-3-6M28 50l-4-4 4-4"/></g></symbol>
+  </defs>
+</svg>
 <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid-overlay"></div></div>
 
 <nav class="nav">
@@ -382,6 +412,12 @@ footer{margin-top:110px;border-top:1px solid var(--stroke);padding:34px 0;backgr
 
 <!-- HERO -->
 <header class="hero" id="home">
+  <div class="landscape" aria-hidden="true">
+    <div class="sun-disc" data-speed="0.35"></div>
+    <div class="layer far" data-speed="0.28"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="currentColor" d="M0 260 L180 210 L330 230 L520 150 L640 90 L700 70 L760 92 L880 160 L1040 200 L1200 170 L1440 220 V320 H0Z"/></svg></div>
+    <div class="layer mid" data-speed="0.18"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="currentColor" d="M0 280 C160 230 260 250 380 240 C520 228 600 200 720 210 C860 222 960 250 1100 236 C1240 222 1340 240 1440 250 V320 H0Z"/></svg></div>
+    <div class="layer near" data-speed="0.08"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="currentColor" d="M0 320V270l20-36 20 36 16-28 18 28 20-44 22 44 16-26 16 26 24-50 24 50 18-30 18 30 20-40 20 40 14-22 16 22 26-54 26 54 18-32 18 32 22-42 22 42 14-24 14 24 26-48 26 48 18-30 20 30 22-38 22 38 16-26 16 26 24-52 24 52 18-28 18 28 22-40 22 40 14-22 14 22 26-50 26 50 18-30 18 30 22-44 22 44 16-24 16 24 24-46 24 46 18-30 18 30 22-40 22 40 16-26 16 26 24-50 24 50 18-28 18 28 22-42 22 42 14-22 14 22 26-48 26 48V320Z"/></svg></div>
+  </div>
   <div class="container">
     <div class="hero-grid">
       <div>
@@ -717,6 +753,50 @@ themeBtn.onclick=()=>{const next=document.documentElement.getAttribute("data-the
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 document.getElementById("yr").textContent=new Date().getFullYear();
+
+/* Parallax: expertise-themed decorations */
+const DECOR=[
+  ["home","leaf",6,24,38,-0.22,40,"g"],["home","drop",46,14,22,-0.3,0,""],["home","molecule",58,72,46,-0.15,-20,""],
+  ["about","leaf",92,6,54,-0.25,-30,"g"],["about","molecule",-2,70,64,-0.12,15,""],
+  ["expertise","network",88,4,110,-0.18,0,""],["expertise","seedling",3,40,52,-0.26,0,"g"],["expertise","recycle",94,78,46,-0.2,30,""],["expertise","leaf",48,96,30,-0.32,120,"g"],
+  ["publications","molecule",95,10,58,-0.2,25,""],["publications","drop",-1,46,34,-0.28,0,"g"],["publications","leaf",96,70,40,-0.16,200,"g"],
+  ["research","network",-3,8,96,-0.15,0,"g"],["research","pine",95,50,60,-0.22,0,"g"],
+  ["books","leaf",2,12,46,-0.24,-60,"g"],["books","seedling",94,64,50,-0.18,0,""],
+  ["education","pine",-2,30,70,-0.2,0,"g"],["education","molecule",94,8,50,-0.26,-10,""],
+  ["awards","leaf",93,20,44,-0.22,80,""],["awards","drop",4,70,30,-0.3,0,"g"],
+  ["journey","pine",-1,60,84,-0.16,0,"g"],["journey","leaf",96,6,40,-0.28,150,"g"],
+  ["contact","seedling",2,16,48,-0.2,0,"g"],["contact","recycle",95,60,44,-0.24,-20,""]
+];
+DECOR.forEach(([sec,icon,x,y,size,speed,rot,cls])=>{
+  const host=document.getElementById(sec); if(!host) return;
+  const d=document.createElement("div");
+  d.className="decor "+cls; d.setAttribute("aria-hidden","true");
+  d.style.cssText=`left:${x}%;top:${y}%;width:${size}px;height:${size}px`;
+  d.dataset.speed=speed; d.dataset.rot=rot;
+  d.innerHTML=`<svg><use href="#i-${icon}"/></svg>`;
+  host.appendChild(d);
+});
+const PX=[...document.querySelectorAll("[data-speed]")];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let ticking=false;
+function parallax(){
+  const vh=innerHeight;
+  for(const el of PX){
+    const host=el.closest("section,header")||el.parentElement;
+    const r=host.getBoundingClientRect();
+    if(r.bottom<-200||r.top>vh+200) continue;
+    const sp=parseFloat(el.dataset.speed), rot=parseFloat(el.dataset.rot||0);
+    const inLand=el.closest(".landscape");
+    const off=inLand? -r.top*sp : (r.top+r.height/2-vh/2)*sp;
+    el.style.transform=inLand?`translate3d(0,${off}px,0)`:`translate3d(0,${off}px,0) rotate(${rot+off*0.15}deg)`;
+  }
+  ticking=false;
+}
+if(!reduce){
+  addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(parallax)}},{passive:true});
+  addEventListener("resize",parallax);
+  parallax();
+}
 </script>
 </body>
 </html>
