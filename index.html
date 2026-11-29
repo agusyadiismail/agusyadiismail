@@ -338,7 +338,7 @@ footer{margin-top:110px;border-top:1px solid var(--stroke);padding:34px 0;backgr
 .rm-flow::after{content:"";position:absolute;right:-2px;top:50%;transform:translateY(-50%);border:7px solid transparent;border-left:10px solid rgba(240,196,99,.6);border-right:0}
 .rm-outcomes{margin-top:16px;padding:24px;display:grid;grid-template-columns:auto 1fr;gap:12px 22px;align-items:start}
 .rm-outcomes h4{display:flex;align-items:center;gap:8px;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap;padding-top:8px}
-.rm-out-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.rm-out-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .rm-out{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--glass-hi);border:1px solid var(--stroke);font-size:.84rem;font-weight:600}
 .rm-out .ms{color:var(--gold);font-size:20px}
 .rm-legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-top:14px;font-size:.8rem;color:var(--muted)}
@@ -360,6 +360,63 @@ footer{margin-top:110px;border-top:1px solid var(--stroke);padding:34px 0;backgr
   .rm-year .row .ms{color:var(--gold);font-size:20px}
   .rm-year .row small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
   .rm-year .row ul{list-style:none;display:grid;gap:4px;font-size:.86rem}
+}
+
+/* ROADMAP v2: ascent + connectors */
+:root{--t0:#4fbf87;--t1:#f0c463;--t2:#6fb0ff;--t3:#b69cff;--t4:#ff9e6e}
+:root[data-theme="light"]{--t0:#1d8352;--t1:#a8760f;--t2:#2f6fd1;--t3:#6a49c4;--t4:#d0612a}
+#roadmap>.container{width:min(1260px,100% - 32px)}
+@media (min-width:1320px){#roadmap>.container{width:min(1260px,100% - 190px)}}
+.rm-ascent{padding:18px 18px 8px;margin-bottom:16px;overflow:hidden}
+.rm-ascent svg{width:100%;height:auto;display:block}
+.rm-ascent .mt-back{fill:var(--mt-far)}
+.rm-ascent .mt-front{fill:var(--mt-mid)}
+.rm-ascent .snow{fill:var(--text);opacity:.18}
+.rm-ascent .trail-bg{fill:none;stroke:var(--stroke);stroke-width:14;stroke-linecap:round}
+.rm-ascent .trail-plan{fill:none;stroke:var(--gold);stroke-width:4;stroke-dasharray:2 12;stroke-linecap:round;opacity:.9}
+.rm-ascent .trail-done{fill:none;stroke:url(#trailGrad);stroke-width:6;stroke-linecap:round}
+.rm-ascent .node circle.o{fill:var(--bg);stroke-width:4}
+.rm-ascent .node.done circle.o{stroke:var(--green)}
+.rm-ascent .node.now circle.o{stroke:var(--gold)}
+.rm-ascent .node.plan circle.o{stroke:var(--gold);stroke-dasharray:4 4}
+.rm-ascent .node text.y{font:700 15px Fraunces,Georgia,serif;fill:var(--text);text-anchor:middle;dominant-baseline:central}
+.rm-ascent .lbl rect{fill:var(--menu-bg);stroke:var(--stroke)}
+.rm-ascent .lbl text{font:600 12.5px "Plus Jakarta Sans",sans-serif;fill:var(--text)}
+.rm-ascent .lbl text.k{font-size:10px;font-weight:800;letter-spacing:.12em;fill:var(--gold)}
+.rm-ascent .pulse{fill:none;stroke:var(--gold);stroke-width:2;animation:pulse 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.rm-ascent .flag{fill:var(--gold)}
+.rm-ascent .pole{stroke:var(--text);stroke-width:2.5}
+.rm-ascent .base-lbl{font:700 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.14em;fill:var(--muted)}
+.rm-ascent.draw .trail-done{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:drawTrail 2.4s ease forwards}
+@keyframes drawTrail{to{stroke-dashoffset:var(--done)}}
+.rm-grid{column-gap:34px!important;row-gap:12px!important;position:relative;min-width:1180px!important;grid-template-columns:140px repeat(7,minmax(120px,1fr))!important}
+.rm-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.rm-grid>*:not(.rm-lines){position:relative;z-index:1}
+.rm-lines path.c{fill:none;stroke-width:2.6;stroke-linecap:round}
+.rm-lines path.c.plan{stroke-dasharray:6 6;animation:flow 1.2s linear infinite}
+.rm-lines path.x{fill:none;stroke-width:2;stroke-dasharray:3 5;opacity:.85}
+.rm-lines circle{stroke:var(--bg);stroke-width:2}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.rm-track{border-left:4px solid var(--tc)!important}
+.rm-track .ms{color:var(--tc)!important}
+.rm-cell{border-top:3px solid var(--tc)!important}
+.rm-cell li::before{background:var(--tc)!important}
+.rm-head{border-top:3px solid var(--gold)}
+.rm-head.done{border-top-color:var(--green)}
+.rm-xkey{display:inline-flex;align-items:center;gap:6px}
+.rm-xkey svg{width:30px;height:10px}
+@media (prefers-reduced-motion:reduce){.rm-lines path.c.plan,.rm-ascent .pulse{animation:none}.rm-ascent.draw .trail-done{animation:none;stroke-dashoffset:var(--done)}}
+@media (max-width:760px){
+  .rm-ascent{padding:10px 6px 4px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .rm-ascent svg{min-width:860px}
+  .rm-ascent::after{content:"Geser untuk melihat jalur →";position:sticky;left:0;display:block;font-size:.72rem;color:var(--muted);padding:4px 8px 2px}
+  .rm-mobile{position:relative;padding-left:22px}
+  .rm-mobile::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(var(--green) 0%,var(--green) 45%,var(--gold) 55%,var(--stroke) 100%)}
+  .rm-year{position:relative}
+  .rm-year::before{content:"";position:absolute;left:-21px;top:26px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--green)}
+  .rm-year.now::before,.rm-year.plan::before{border-color:var(--gold)}
+  .rm-year .row .ms{color:var(--tc)!important}
 }
 
 /* PARALLAX */
@@ -631,6 +688,7 @@ section>.container,.hero>.container{position:relative;z-index:2}
       <h4><span class="ms">thermostat</span>Faktor lingkungan</h4>
       <div class="rm-chips" id="rmFactors"></div>
     </div>
+    <div class="rm-ascent glass reveal" id="rmAscent" aria-label="Jalur pendakian riset 2020 sampai 2029"></div>
     <div class="rm-scroll reveal"><div class="rm-grid" id="rmGrid"></div></div>
     <div class="rm-mobile" id="rmMobile"></div>
     <div class="rm-outcomes glass reveal">
@@ -638,7 +696,7 @@ section>.container,.hero>.container{position:relative;z-index:2}
       <div class="rm-out-grid" id="rmOut"></div>
     </div>
     <div class="rm-legend">
-      <div class="keys"><span><i></i>Selesai</span><span><i class="n"></i>Berjalan (2026)</span><span><i class="p"></i>Rencana (2027–2029)</span></div>
+      <div class="keys"><span><i></i>Selesai</span><span><i class="n"></i>Berjalan (2026)</span><span><i class="p"></i>Rencana (2027–2029)</span><span class="rm-xkey"><svg viewBox="0 0 30 10"><path d="M1 5h28" stroke="currentColor" stroke-width="2" stroke-dasharray="3 5"/></svg>Keterkaitan antarjalur</span></div>
       <a class="btn btn-glass" href="assets/roadmap-penelitian-2020-2029.png" target="_blank" rel="noopener" download><span class="ms">image</span>Unduh roadmap (PNG)</a>
     </div>
   </div>
@@ -907,16 +965,78 @@ const RM={
   document.getElementById("rmFactors").innerHTML=RM.factors.map(t=>`<span class="rm-chip"><span class="ms">eco</span>${t}</span>`).join("");
   let g=`<div class="rm-corner">Jalur / Tahun</div>`;
   g+=RM.years.map(([y,ph,st])=>`<div class="rm-head glass ${st}"><div class="yr">${y}</div><div class="ph">${ph}</div><span class="st st-${st}"><span class="ms" style="font-size:12px">${stLbl[st][0]}</span>${stLbl[st][1]}</span></div>`).join("");
-  g+=`<div></div><div class="rm-flow" aria-hidden="true"></div>`;
   RM.tracks.forEach(([ic,name,cells],ti)=>{
     const out=ti===RM.tracks.length-1;
-    g+=`<div class="rm-track glass${out?" rm-row-out":""}"><span class="ms">${ic}</span><b>${name}</b></div>`;
-    g+=cells.map((c,yi)=>`<div class="rm-cell ${RM.years[yi][2]}${out?" rm-row-out-cell":""}"><ul>${c.map(x=>`<li>${e(x)}</li>`).join("")}</ul></div>`).join("");
+    g+=`<div class="rm-track glass${out?" rm-row-out":""}" style="--tc:var(--t${ti})"><span class="ms">${ic}</span><b>${name}</b></div>`;
+    g+=cells.map((c,yi)=>`<div class="rm-cell ${RM.years[yi][2]}${out?" rm-row-out-cell":""}" id="rmc-${ti}-${yi}" style="--tc:var(--t${ti})"><ul>${c.map(x=>`<li>${e(x)}</li>`).join("")}</ul></div>`).join("");
   });
   const grid=document.getElementById("rmGrid"); grid.innerHTML=g;
   grid.querySelectorAll(".rm-row-out-cell").forEach(c=>c.style.background="linear-gradient(135deg,rgba(240,196,99,.13),rgba(79,191,135,.08))");
-  document.getElementById("rmMobile").innerHTML=RM.years.map(([y,ph,st],yi)=>`<article class="rm-year glass ${st}"><header><div><div class="yr">${y}</div><div class="ph">${ph}</div></div><span class="st st-${st}" style="display:inline-flex;align-items:center;gap:4px;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px">${stLbl[st][1]}</span></header>${RM.tracks.map(([ic,name,cells])=>`<div class="row"><span class="ms">${ic}</span><div><small>${name}</small><ul>${cells[yi].map(x=>`<li>${e(x)}</li>`).join("")}</ul></div></div>`).join("")}</article>`).join("");
+  document.getElementById("rmMobile").innerHTML=RM.years.map(([y,ph,st],yi)=>`<article class="rm-year glass ${st}"><header><div><div class="yr">${y}</div><div class="ph">${ph}</div></div><span class="st st-${st}" style="display:inline-flex;align-items:center;gap:4px;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px">${stLbl[st][1]}</span></header>${RM.tracks.map(([ic,name,cells],ti)=>`<div class="row" style="--tc:var(--t${ti})"><span class="ms">${ic}</span><div><small>${name}</small><ul>${cells[yi].map(x=>`<li>${e(x)}</li>`).join("")}</ul></div></div>`).join("")}</article>`).join("");
   document.getElementById("rmOut").innerHTML=RM.outcomes.map(([i,t])=>`<div class="rm-out"><span class="ms">${i}</span>${t}</div>`).join("");
+})();
+
+
+/* ROADMAP v2: connector lines + ascent */
+(function(){
+  const grid=document.getElementById("rmGrid"); if(!grid) return;
+  const NS="http://www.w3.org/2000/svg";
+  const svg=document.createElementNS(NS,"svg"); svg.setAttribute("class","rm-lines"); svg.setAttribute("aria-hidden","true");
+  grid.prepend(svg);
+  const X=[[0,1,2,2],[1,2,2,3],[3,3,1,4],[2,4,0,5],[2,5,3,6]]; // [fromTrack,fromYear,toTrack,toYear]
+  function draw(){
+    const g=grid.getBoundingClientRect(); if(!g.width) return;
+    svg.setAttribute("viewBox",`0 0 ${g.width} ${g.height}`);
+    let out="";
+    const box=(t,y)=>{const r=document.getElementById(`rmc-${t}-${y}`).getBoundingClientRect();return {l:r.left-g.left,r:r.right-g.left,m:r.top-g.top+r.height/2,t:r.top-g.top+22}};
+    RM.tracks.forEach((tr,ti)=>{for(let yi=0;yi<RM.years.length-1;yi++){
+      const a=box(ti,yi),b=box(ti,yi+1),plan=RM.years[yi+1][2]==="plan";
+      const y=a.t, x1=a.r, x2=b.l;
+      out+=`<path class="c${plan?" plan":""}" stroke="var(--t${ti})" d="M${x1} ${y} L${x2-7} ${y}"/><path fill="var(--t${ti})" d="M${x2-8} ${y-5} L${x2} ${y} L${x2-8} ${y+5}Z"/><circle cx="${x1}" cy="${y}" r="4" fill="var(--t${ti})"/>`;
+    }});
+    X.forEach(([ft,fy,tt,ty])=>{
+      const a=box(ft,fy),b=box(tt,ty);
+      const x1=a.r, y1=a.m+14, x2=b.l, y2=b.m+14, dx=(x2-x1);
+      out+=`<path class="x" stroke="var(--t${tt})" d="M${x1} ${y1} C${x1+dx*0.9} ${y1}, ${x2-dx*0.9} ${y2}, ${x2-6} ${y2}"/><circle cx="${x1}" cy="${y1}" r="3.5" fill="var(--t${ft})"/><circle cx="${x2-3}" cy="${y2}" r="3.5" fill="var(--t${tt})"/>`;
+    });
+    svg.innerHTML=out;
+  }
+  draw(); addEventListener("resize",draw); document.fonts&&document.fonts.ready.then(draw);
+  new ResizeObserver(draw).observe(grid);
+
+  // Ascent visual
+  const host=document.getElementById("rmAscent");
+  const W=1200,H=380;
+  const trail="M60 330 C160 330 200 300 260 290 S380 300 430 262 S520 210 600 214 S720 220 760 176 S820 112 900 118 S1010 128 1040 86 S1090 52 1120 44";
+  host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Jalur pendakian riset dari 2020 sampai puncak 2029">
+    <defs><linearGradient id="trailGrad" x1="0" x2="1"><stop offset="0" stop-color="var(--green)"/><stop offset="1" stop-color="var(--gold)"/></linearGradient></defs>
+    <path class="mt-back" d="M0 380 L0 300 L120 250 L240 270 L380 190 L520 230 L660 150 L780 190 L900 90 L1000 120 L1120 30 L1200 80 L1200 380Z"/>
+    <path class="snow" d="M1120 30 L1092 62 L1106 58 L1118 70 L1132 56 L1146 62Z"/>
+    <path class="mt-front" d="M0 380 L0 345 L140 320 L300 335 L460 300 L620 318 L780 280 L940 300 L1100 270 L1200 290 L1200 380Z"/>
+    <path class="trail-bg" d="${trail}"/>
+    <path class="trail-plan" d="${trail}"/>
+    <path class="trail-done" id="trailDone" d="${trail}"/>
+    <g id="rmNodes"></g>
+    <line class="pole" x1="1120" y1="44" x2="1120" y2="2"/><path class="flag" d="M1121 3 L1160 13 L1121 23Z"/>
+    <text class="base-lbl" x="24" y="26">BASE CAMP · ILMU DASAR</text><text class="base-lbl" x="24" y="44" style="font-weight:600;letter-spacing:.04em">Jalur pendakian riset menuju puncak 2029</text>
+    <text class="base-lbl" x="1140" y="364" text-anchor="end">PUNCAK · PUSAT UNGGULAN</text>
+  </svg>`;
+  const path=host.querySelector("#trailDone"), L=path.getTotalLength();
+  const fr=[0.0,0.17,0.33,0.5,0.66,0.83,1.0];
+  const nowIdx=RM.years.findIndex(y=>y[2]==="now");
+  host.style.setProperty("--len",L); host.style.setProperty("--done",L-L*fr[nowIdx]);
+  path.style.strokeDasharray=`${L*fr[nowIdx]} ${L}`;
+  let nodes="";
+  RM.years.forEach(([y,ph,st],i)=>{
+    const pt=path.getPointAtLength(L*fr[i]); const up=i%2===0;
+    const lw=Math.max(118,ph.length*6.6+24), last=i===RM.years.length-1; let lx=Math.min(Math.max(pt.x-lw/2,8),W-lw-8), ly=up?pt.y-88:pt.y+30; if(last){lx=pt.x-lw-40;ly=pt.y-23;}
+    nodes+=`<g class="node ${st}">${st==="now"?`<circle class="pulse" cx="${pt.x}" cy="${pt.y}" r="22"/>`:""}<circle class="o" cx="${pt.x}" cy="${pt.y}" r="22"/><text class="y" x="${pt.x}" y="${pt.y}">${y.slice(2)}</text></g>
+      <g class="lbl">${last?`<line x1="${pt.x-22}" y1="${pt.y}" x2="${lx+lw}" y2="${pt.y}" stroke="var(--stroke)" stroke-width="1.5"/>`:`<line x1="${pt.x}" y1="${up?pt.y-22:pt.y+22}" x2="${pt.x}" y2="${up?ly+46:ly}" stroke="var(--stroke)" stroke-width="1.5"/>`}
+      <rect x="${lx}" y="${ly}" width="${lw}" height="46" rx="12"/><text class="k" x="${lx+12}" y="${ly+18}">${y} · ${st==="done"?"SELESAI":st==="now"?"BERJALAN":"RENCANA"}</text><text x="${lx+12}" y="${ly+35}">${ph}</text></g>`;
+  });
+  host.querySelector("#rmNodes").innerHTML=nodes;
+  const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){path.style.strokeDasharray="";host.classList.add("draw");io2.disconnect()}},{threshold:.3});
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches) io2.observe(host);
 })();
 
 /* Parallax: expertise-themed decorations */
