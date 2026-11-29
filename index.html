@@ -419,6 +419,55 @@ footer{margin-top:110px;border-top:1px solid var(--stroke);padding:34px 0;backgr
   .rm-year .row .ms{color:var(--tc)!important}
 }
 
+/* SITES MAP */
+.sites-filters{display:inline-flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:16px;margin-bottom:16px}
+.sites-wrap{display:grid;grid-template-columns:1fr 360px;gap:16px}
+.sites-map{padding:8px;min-height:560px}
+#sitesMap{width:100%;height:100%;min-height:544px;border-radius:16px;background:var(--glass-hi);z-index:1}
+.sites-list{padding:14px;max-height:576px;overflow:auto;scrollbar-width:thin}
+.sites-list h4{display:flex;align-items:center;gap:8px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:6px 6px 10px}
+.site-item{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--text);font:inherit;cursor:pointer;transition:.2s}
+.site-item:hover,.site-item.active{background:var(--glass-hi);border-color:var(--stroke)}
+.site-item.active{border-color:var(--stroke-hi)}
+.site-item .dot{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff}
+.site-item .dot .ms{font-size:19px}
+.site-item b{display:block;font-size:.88rem;line-height:1.35}
+.site-item small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
+.site-item .acc{display:inline-flex;align-items:center;gap:4px;margin-top:5px;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--glass-hi);color:var(--muted)}
+.site-item .acc.confirm{background:rgba(255,158,110,.16);color:var(--t4)}
+.c-res{background:linear-gradient(135deg,#2e8b5e,#4fbf87)}
+.c-cs{background:linear-gradient(135deg,#7a5bd6,#b69cff)}
+.c-edu{background:linear-gradient(135deg,#2f6fd1,#6fb0ff)}
+.c-home{background:linear-gradient(135deg,#b8861f,#f0c463)}
+.pin{width:40px;height:40px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:grid;place-items:center;color:#fff;border:3px solid rgba(255,255,255,.9);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.pin .ms{transform:rotate(45deg);font-size:19px}
+.pin.approx{border-style:dashed}
+.pin.confirm{opacity:.85;border:3px dashed #ff9e6e}
+.pin-wrap{position:relative}
+.pin-wrap .q{position:absolute;right:-6px;top:-8px;width:18px;height:18px;border-radius:50%;background:#ff9e6e;color:#1b1404;font:800 11px/18px "Plus Jakarta Sans",sans-serif;text-align:center}
+#sitesMap.leaflet-container{font-family:"Plus Jakarta Sans",sans-serif;background:var(--bg-2)}
+#sitesMap .leaflet-popup-content-wrapper,#sitesMap .leaflet-popup-tip{background:var(--menu-bg);color:var(--text);border:1px solid var(--stroke);box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+#sitesMap .leaflet-popup-content-wrapper{border-radius:16px}
+#sitesMap .leaflet-popup-content{margin:14px 16px;min-width:240px}
+.leaflet-popup-content h5{font-size:.98rem;margin-bottom:4px}
+.leaflet-popup-content .meta{font-size:.74rem;color:var(--muted);margin-bottom:8px}
+.leaflet-popup-content ul{margin:0;padding-left:16px;font-size:.8rem;line-height:1.5}
+.leaflet-popup-content .note{margin-top:8px;font-size:.72rem;color:var(--t4)}
+#sitesMap a.leaflet-popup-close-button{color:var(--muted)}
+.leaflet-control-zoom a{background:var(--menu-bg)!important;color:var(--text)!important;border-color:var(--stroke)!important}
+.leaflet-control-attribution{background:var(--menu-bg)!important;color:var(--muted)!important}
+.leaflet-control-attribution a{color:var(--gold)!important}
+.sites-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:.8rem;color:var(--muted)}
+.sites-legend span{display:inline-flex;align-items:center;gap:6px}
+.sites-legend i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.sites-legend i.lg-ring{border:2px dashed #ff9e6e;background:transparent}
+.sites-unmapped{margin-top:16px;padding:20px 22px}
+.sites-unmapped h4{display:flex;align-items:center;gap:8px;font-size:.9rem;margin-bottom:10px}
+.sites-unmapped h4 .ms{color:var(--t4)}
+.sites-unmapped ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 20px;font-size:.84rem;color:var(--muted)}
+.sites-unmapped li b{color:var(--text);font-weight:600}
+@media (max-width:900px){.sites-wrap{grid-template-columns:1fr}.sites-map{min-height:400px}#sitesMap{min-height:384px}.sites-list{max-height:none}}
+
 /* PARALLAX */
 :root{--mt-far:#16402c;--mt-mid:#113222;--mt-near:#0c2619;--decor:rgba(240,196,99,.55);--decor-2:rgba(79,191,135,.5)}
 :root[data-theme="light"]{--mt-far:#cfe3d4;--mt-mid:#a9cdb5;--mt-near:#7fb393;--decor:rgba(168,118,15,.5);--decor-2:rgba(29,131,82,.45)}
@@ -472,6 +521,7 @@ section>.container,.hero>.container{position:relative;z-index:2}
   .brand .name{display:none}
 }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous">
 </head>
 <body>
 
@@ -498,6 +548,7 @@ section>.container,.hero>.container{position:relative;z-index:2}
         <li><a href="#publications">Publications</a></li>
         <li><a href="#research">Research</a></li>
         <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#sites">Map</a></li>
         <li><a href="#books">Books</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -519,6 +570,7 @@ section>.container,.hero>.container{position:relative;z-index:2}
   <a href="#publications" data-label="Publications"><span class="ms">library_books</span></a>
   <a href="#research" data-label="Research & Talks"><span class="ms">biotech</span></a>
   <a href="#roadmap" data-label="Roadmap 2020–2029"><span class="ms">route</span></a>
+  <a href="#sites" data-label="Peta lokasi penelitian"><span class="ms">map</span></a>
   <a href="#books" data-label="Books & HKI"><span class="ms">auto_stories</span></a>
   <a href="#education" data-label="Education"><span class="ms">school</span></a>
   <a href="#awards" data-label="Awards"><span class="ms">emoji_events</span></a>
@@ -698,6 +750,34 @@ section>.container,.hero>.container{position:relative;z-index:2}
     <div class="rm-legend">
       <div class="keys"><span><i></i>Selesai</span><span><i class="n"></i>Berjalan (2026)</span><span><i class="p"></i>Rencana (2027–2029)</span><span class="rm-xkey"><svg viewBox="0 0 30 10"><path d="M1 5h28" stroke="currentColor" stroke-width="2" stroke-dasharray="3 5"/></svg>Keterkaitan antarjalur</span></div>
       <a class="btn btn-glass" href="assets/roadmap-penelitian-2020-2029.png" target="_blank" rel="noopener" download><span class="ms">image</span>Unduh roadmap (PNG)</a>
+    </div>
+  </div>
+</section>
+
+<!-- SITES MAP -->
+<section id="sites">
+  <div class="container">
+    <div class="head reveal">
+      <span class="kicker"><span class="ms">map</span>Research Sites</span>
+      <h2 class="title">Peta lokasi <em>penelitian & pengabdian</em></h2>
+      <p class="lead">Lokasi penelitian, pengabdian kepada masyarakat, dan riwayat studi. Sebagian besar berada di lereng Gunung Ciremai dan Kabupaten Kuningan, Jawa Barat. Klik penanda atau daftar untuk melihat kegiatannya.</p>
+    </div>
+    <div class="sites-filters glass" id="sitesFilters"></div>
+    <div class="sites-wrap">
+      <div class="sites-map glass reveal"><div id="sitesMap" role="region" aria-label="Peta lokasi penelitian"></div></div>
+      <div class="sites-list glass reveal" id="sitesList"></div>
+    </div>
+    <div class="sites-legend">
+      <span><i class="c-res"></i>Penelitian</span><span><i class="c-cs"></i>Pengabdian</span><span><i class="c-edu"></i>Riwayat studi</span><span><i class="c-home"></i>Universitas Kuningan</span><span><i class="lg-ring"></i>Koordinat perlu dikonfirmasi</span>
+    </div>
+    <div class="sites-unmapped glass reveal">
+      <h4><span class="ms">location_searching</span>Lokasi yang belum dipetakan (koordinat belum tersedia)</h4>
+      <ul>
+        <li><b>Objek wisata Prabu Siliwangi</b>, Jawa Barat · model wisata berbasis kearifan lokal (2023)</li>
+        <li><b>Desa Kagok</b> · budidaya tanaman obat, pengabdian DIKTI (2023)</li>
+        <li><b>HTI <em>Acacia mangium</em></b> · dampak kebakaran hutan terhadap karbon (tesis S2, 2005)</li>
+        <li><b>Lokasi uji smart farming tanaman obat</b> · hibah DIKTI (2025)</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -977,6 +1057,65 @@ const RM={
 })();
 
 
+
+/* SITES MAP */
+const SITES=[
+  {n:"Taman Nasional Gunung Ciremai (TNGC)",c:"res",ll:[-6.8925,108.4069],a:"area",y:"2015–2024",k:["Disertasi S3: preferensi ekologi Cinnamomum sintok & kandungan minyak atsiri (2019)","Variasi sifat tanah pada berbagai arah lereng (2024)","Prediksi kadar minyak atsiri C. sintoc dengan ANFIS (2024)","Monograf komposisi spesies & struktur vegetasi (2024)"]},
+  {n:"Blok Karangsari & Stasiun Riset Karangsari, Darma",c:"res",ll:[-6.986,108.392],a:"approx",y:"2020–2023",k:["Eksplorasi tanaman obat hutan dataran rendah TNGC (2021)","Inventarisasi tanaman obat berdasarkan habitus (UNISET 2021)","Siklus bunga & buah C. sintoc (Media Konservasi 2022)","Komposisi minyak atsiri C. sintoc (Forestry Ideas 2023)"]},
+  {n:"Waduk Darma, Kuningan",c:"res",ll:[-7.010,108.405],a:"approx",y:"2024",k:["Tumbuhan air invasif sebagai fitoremediator bahan organik total (Jurnal Ilmu Lingkungan 2024)"]},
+  {n:"Hutan dataran rendah Gunung Tilu, Kuningan",c:"res",ll:[-7.035,108.47],a:"confirm",y:"2022",k:["Populasi Dipterocarpaceae (hibah universitas 2022)"]},
+  {n:"Hutan dataran rendah Kuningan (burung–Ficus)",c:"res",ll:[-6.975,108.53],a:"confirm",y:"2022",k:["Keanekaragaman burung pada tiga spesies Ficus (Biodiversitas 2022)","Pemetaan kesesuaian lahan Ficus untuk rehabilitasi lahan terdegradasi (DIKTI 2024)"]},
+  {n:"Kawasan Hutan Bukit Mayana, Kuningan",c:"res",ll:[-7.06,108.53],a:"confirm",y:"2023",k:["Identifikasi keanekaragaman tanaman obat (Quagga 2023)"]},
+  {n:"Kampung Adat Kuta, Ciamis",c:"res",ll:[-7.236,108.594],a:"approx",y:"2023",k:["Strategi pengembangan desa adat sebagai destinasi wisata (J. Forestry & Environment 2023)"]},
+  {n:"Desa Karangsari, Darma, Kuningan",c:"cs",ll:[-6.996,108.398],a:"approx",y:"2020",k:["Pengenalan jenis media tanam","Eksplorasi benih pohon hutan bersama kelompok masyarakat","Pengadaan bibit dengan teknik cabutan alam"]},
+  {n:"Desa Tambakbaya, Garawangi, Kuningan",c:"cs",ll:[-7.012,108.545],a:"approx",y:"2021",k:["Pengembangan saluran irigasi untuk wisata river tubing (Empowerment 2022)"]},
+  {n:"Universitas Kuningan (Sekolah Pascasarjana)",c:"home",ll:[-6.9706,108.4795],a:"approx",y:"Home base",k:["Pusat kegiatan riset, pengajaran S1/S2, dan pengabdian","Jl. Cut Nyak Dhien No. 36A, Cijoho, Kuningan"]},
+  {n:"Universitas Jenderal Soedirman, Purwokerto",c:"edu",ll:[-7.4036,109.2486],a:"area",y:"S3 · 2019",k:["Doktor Biologi"]},
+  {n:"IPB University, Bogor",c:"edu",ll:[-6.5571,106.7267],a:"area",y:"S2 · 2005",k:["Magister Ilmu Kehutanan"]},
+  {n:"Universitas Winaya Mukti, Sumedang",c:"edu",ll:[-6.905,107.80],a:"approx",y:"S1 · 2000",k:["Sarjana Manajemen Hutan: media tanam & pertumbuhan Gmelina arborea"]}
+];
+const SCAT={res:["forest","Penelitian","c-res"],cs:["volunteer_activism","Pengabdian","c-cs"],edu:["school","Riwayat studi","c-edu"],home:["account_balance","Universitas Kuningan","c-home"]};
+const ACC={area:"Lokasi kawasan",approx:"Lokasi perkiraan",confirm:"Perlu konfirmasi"};
+function initSites(){
+  if(!window.L||!document.getElementById("sitesMap")) return;
+  const it=s=>s.replace(/(Cinnamomum sintok|C\. sintoc|Ficus|Arenga pinnata|Gmelina arborea|Acacia mangium)/g,"<em>$1</em>");
+  const map=L.map("sitesMap",{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
+  const tileUrl=t=>`https://{s}.basemaps.cartocdn.com/${t==="light"?"light_all":"dark_all"}/{z}/{x}/{y}{r}.png`;
+  const theme=()=>document.documentElement.getAttribute("data-theme")==="light"?"light":"dark";
+  const tiles=L.tileLayer(tileUrl(theme()),{maxZoom:18,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+  new MutationObserver(()=>tiles.setUrl(tileUrl(theme()))).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  const markers=SITES.map((s,i)=>{
+    const [ic,lbl,cls]=SCAT[s.c];
+    const icon=L.divIcon({className:"",iconSize:[40,40],iconAnchor:[6,40],popupAnchor:[14,-38],html:`<div class="pin-wrap"><div class="pin ${cls} ${s.a}"><span class="ms">${ic}</span></div>${s.a==="confirm"?'<span class="q">?</span>':""}</div>`});
+    const m=L.marker(s.ll,{icon,title:s.n,riseOnHover:true});
+    m.bindPopup(`<h5>${it(s.n)}</h5><div class="meta">${lbl} · ${s.y} · ${ACC[s.a]}</div><ul>${s.k.map(x=>`<li>${it(x)}</li>`).join("")}</ul>${s.a==="confirm"?'<div class="note">Titik ditempatkan di sekitar wilayah kabupaten; koordinat tepat perlu dikonfirmasi.</div>':""}`);
+    m.on("click",()=>setActive(i));
+    return m;
+  });
+  const layer=L.layerGroup().addTo(map);
+  let filter="all";
+  const listEl=document.getElementById("sitesList");
+  function setActive(i){listEl.querySelectorAll(".site-item").forEach(b=>b.classList.toggle("active",+b.dataset.i===i))}
+  function render(fit){
+    layer.clearLayers();
+    const vis=SITES.map((s,i)=>i).filter(i=>filter==="all"||SITES[i].c===filter||(filter==="res"&&SITES[i].c==="home"));
+    vis.forEach(i=>layer.addLayer(markers[i]));
+    const groups=[["res","Penelitian"],["cs","Pengabdian"],["home","Institusi"],["edu","Riwayat studi"]];
+    listEl.innerHTML=groups.map(([g,t])=>{const items=vis.filter(i=>SITES[i].c===g);if(!items.length)return"";
+      return `<h4><span class="ms">${SCAT[g][0]}</span>${t}</h4>`+items.map(i=>{const s=SITES[i];return `<button class="site-item" data-i="${i}"><span class="dot ${SCAT[s.c][2]}"><span class="ms">${SCAT[s.c][0]}</span></span><span><b>${it(s.n)}</b><small>${s.y} · ${s.k.length} kegiatan</small><span class="acc ${s.a==="confirm"?"confirm":""}">${ACC[s.a]}</span></span></button>`}).join("")}).join("");
+    listEl.querySelectorAll(".site-item").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;map.flyTo(SITES[i].ll,Math.max(map.getZoom(),12),{duration:.8});markers[i].openPopup();setActive(i)});
+    if(fit){const pts=vis.map(i=>SITES[i].ll);if(pts.length)map.fitBounds(L.latLngBounds(pts).pad(.25),{maxZoom:12})}
+  }
+  const F=[["all","Semua","apps"],["res","Penelitian","forest"],["cs","Pengabdian","volunteer_activism"],["edu","Riwayat studi","school"]];
+  const fEl=document.getElementById("sitesFilters");
+  fEl.innerHTML=F.map(([k,l,i])=>`<button class="filter${k==="res"?" active":""}" data-f="${k}"><span class="ms">${i}</span>${l}<span class="count">${k==="all"?SITES.length:SITES.filter(s=>s.c===k).length}</span></button>`).join("");
+  fEl.onclick=e=>{const b=e.target.closest(".filter");if(!b)return;fEl.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));filter=b.dataset.f;render(true)};
+  filter="res"; render(true);
+  map.on("focus",()=>map.scrollWheelZoom.enable()); map.on("blur",()=>map.scrollWheelZoom.disable());
+  new ResizeObserver(()=>map.invalidateSize()).observe(document.getElementById("sitesMap"));
+}
+(function(){const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";sc.crossOrigin="anonymous";sc.onload=initSites;document.head.appendChild(sc)})();
+
 /* ROADMAP v2: connector lines + ascent */
 (function(){
   const grid=document.getElementById("rmGrid"); if(!grid) return;
@@ -1050,6 +1189,7 @@ const DECOR=[
   ["education","pine",-2,30,70,-0.2,0,"g"],["education","molecule",94,8,50,-0.26,-10,""],
   ["awards","leaf",93,20,44,-0.22,80,""],["awards","drop",4,70,30,-0.3,0,"g"],
   ["journey","pine",-1,60,84,-0.16,0,"g"],["journey","leaf",96,6,40,-0.28,150,"g"],
+  ["sites","pine",-2,20,56,-0.2,0,"g"],["sites","leaf",96,70,40,-0.26,60,""],
   ["roadmap","seedling",-2,30,50,-0.2,0,"g"],["roadmap","network",95,6,90,-0.16,0,""],["roadmap","molecule",96,80,48,-0.24,20,"g"],
   ["contact","seedling",2,16,48,-0.2,0,"g"],["contact","recycle",95,60,44,-0.24,-20,""]
 ];
